@@ -4,9 +4,7 @@ import { usePixelate } from '../../hooks/useImageProcess'
 export default function PixelateOptions() {
   const imageId = useEditorStore(s => s.imageId)
   const maxColors = useEditorStore(s => s.maxColors)
-  const dither = useEditorStore(s => s.dither)
   const setMaxColors = useEditorStore(s => s.setMaxColors)
-  const setDither = useEditorStore(s => s.setDither)
 
   const { mutate: pixelate, isPending, error } = usePixelate()
 
@@ -32,26 +30,6 @@ export default function PixelateOptions() {
           <span>60</span>
         </div>
       </div>
-
-      <label className="flex cursor-pointer select-none items-center gap-2">
-        <input
-          type="checkbox"
-          checked={dither}
-          onChange={e => setDither(e.target.checked)}
-          className="accent-blue-500 shrink-0"
-        />
-        <div className="group relative min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 text-sm text-gray-600">
-            <span className="shrink-0">Floyd-Steinberg 抖动</span>
-            <span className="inline-flex size-4 shrink-0 cursor-help items-center justify-center rounded-full bg-gray-300 text-[10px] font-bold leading-none text-white">
-              ?
-            </span>
-          </div>
-          <span className="pointer-events-none invisible absolute left-0 right-0 top-full z-50 mt-1 max-w-full rounded bg-gray-800 p-2 text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-            开启后会将每个像素的颜色误差分散到相邻像素，让颜色过渡更自然平滑，减少大色块断层。代价是生成速度稍慢，且图案细节会更随机。
-          </span>
-        </div>
-      </label>
 
       <button
         onClick={() => pixelate()}

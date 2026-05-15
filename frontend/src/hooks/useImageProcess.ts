@@ -19,7 +19,6 @@ export function usePixelate() {
   const boardW = useEditorStore(s => s.boardW)
   const boardH = useEditorStore(s => s.boardH)
   const maxColors = useEditorStore(s => s.maxColors)
-  const dither = useEditorStore(s => s.dither)
   const setPattern = useEditorStore(s => s.setPattern)
 
   return useMutation({
@@ -30,7 +29,6 @@ export function usePixelate() {
         board_h: boardH,
         palette_id: paletteId,
         max_colors: maxColors,
-        dither,
       })
     },
     onSuccess: data => {

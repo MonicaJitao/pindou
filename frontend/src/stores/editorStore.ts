@@ -20,10 +20,8 @@ interface EditorState extends CanvasState {
   boardW: number
   boardH: number
   maxColors: number
-  dither: boolean
   setBoardSize: (w: number, h: number) => void
   setMaxColors: (n: number) => void
-  setDither: (v: boolean) => void
 
   // 上传图片
   imageId: string | null
@@ -64,10 +62,8 @@ export const useEditorStore = create<EditorState>(set => ({
   boardW: 29,
   boardH: 29,
   maxColors: 30,
-  dither: false,
   setBoardSize: (w, h) => set({ boardW: w, boardH: h }),
   setMaxColors: n => set({ maxColors: n }),
-  setDither: v => set({ dither: v }),
 
   imageId: null,
   imagePreviewUrl: null,

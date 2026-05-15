@@ -90,7 +90,6 @@ def quantize_image(
     board_h: int,
     palette: list[dict],
     max_colors: int,
-    dither: bool = False,
 ) -> tuple[list[list[str]], list[dict]]:
     """
     Resize image to board dimensions, map each pixel to nearest palette color.
@@ -161,33 +160,7 @@ def quantize_image(
         final_palette = [palette[i] for i in top_indices]
         final_palette_lab = _build_palette_lab(final_palette)
 
-    # ── 最终映射（可选 dither）──
-    if dither:
-        grid = _quantize_with_dither(
-            pixels, board_w, board_h, fit_w, fit_h,
-            offset_x, offset_y, alpha_mask,
-            final_palette, final_palette_lab,
-        )
-    else:
-        grid = _quantize_nearest(
-            pixels, board_w, board_h, fit_w, fit_h,
-            offset_x, offset_y, alpha_mask,
-            final_palette, final_palette_lab,
-        )
-
-    color_stats = get_color_stats(grid, palette)
-    return grid, color_stats
-
-
-def _quantize_nearest(
-    pixels: np.ndarray,
-    board_w: int, board_h: int,
-    fit_w: int, fit_h: int,
-    offset_x: int, offset_y: int,
-    alpha_mask: Optional[np.ndarray],
-    palette: list[dict],
-    palette_lab: np.ndarray,
-) -> list[list[str]]:
+    # ── 最终映射 ──
     grid: list[list[str]] = []
     for row in range(board_h):
         grid_row: list[str] = []
@@ -202,69 +175,12 @@ def _quantize_nearest(
                 continue
             r, g, b = pixels[img_row, img_col]
             lab = rgb_to_lab(int(r), int(g), int(b))
-            idx = find_nearest_color(lab, palette_lab)
-            grid_row.append(palette[idx]["code"])
+            idx = find_nearest_color(lab, final_palette_lab)
+            grid_row.append(final_palette[idx]["code"])
         grid.append(grid_row)
-    return grid
 
-
-def _quantize_with_dither(
-    pixels: np.ndarray,
-    board_w: int, board_h: int,
-    fit_w: int, fit_h: int,
-    offset_x: int, offset_y: int,
-    alpha_mask: Optional[np.ndarray],
-    palette: list[dict],
-    palette_lab: np.ndarray,
-) -> list[list[str]]:
-    """Floyd-Steinberg dithering with error damping."""
-    DITHER_STRENGTH = 0.75
-    MAX_ERR = 64.0
-
-    buf = pixels.copy()
-    grid: list[list[str]] = []
-
-    for row in range(board_h):
-        grid_row: list[str] = []
-        for col in range(board_w):
-            img_row = row - offset_y
-            img_col = col - offset_x
-            if img_row < 0 or img_row >= fit_h or img_col < 0 or img_col >= fit_w:
-                grid_row.append("")
-                continue
-            if alpha_mask is not None and alpha_mask[img_row, img_col] < 128:
-                grid_row.append("")
-                continue
-
-            old_r, old_g, old_b = buf[img_row, img_col]
-            old_r = max(0.0, min(255.0, old_r))
-            old_g = max(0.0, min(255.0, old_g))
-            old_b = max(0.0, min(255.0, old_b))
-
-            lab = rgb_to_lab(int(old_r), int(old_g), int(old_b))
-            idx = find_nearest_color(lab, palette_lab)
-            chosen = palette[idx]
-            grid_row.append(chosen["code"])
-
-            err_r = (old_r - chosen["r"]) * DITHER_STRENGTH
-            err_g = (old_g - chosen["g"]) * DITHER_STRENGTH
-            err_b = (old_b - chosen["b"]) * DITHER_STRENGTH
-            err_r = max(-MAX_ERR, min(MAX_ERR, err_r))
-            err_g = max(-MAX_ERR, min(MAX_ERR, err_g))
-            err_b = max(-MAX_ERR, min(MAX_ERR, err_b))
-            err = np.array([err_r, err_g, err_b], dtype=np.float32)
-
-            if img_col + 1 < fit_w:
-                buf[img_row, img_col + 1] += err * (7 / 16)
-            if img_row + 1 < fit_h:
-                if img_col - 1 >= 0:
-                    buf[img_row + 1, img_col - 1] += err * (3 / 16)
-                buf[img_row + 1, img_col] += err * (5 / 16)
-                if img_col + 1 < fit_w:
-                    buf[img_row + 1, img_col + 1] += err * (1 / 16)
-
-        grid.append(grid_row)
-    return grid
+    color_stats = get_color_stats(grid, palette)
+    return grid, color_stats
 
 
 def get_color_stats(

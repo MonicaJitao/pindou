@@ -17,7 +17,6 @@ class PixelateRequest(BaseModel):
     board_h: int = 29
     palette_id: str = "sunmence"
     max_colors: int = 30
-    dither: bool = False
 
 
 # ── 颜色统计条目 ───────────────────────────────────────────────────────────────

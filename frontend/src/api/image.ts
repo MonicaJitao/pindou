@@ -13,7 +13,6 @@ export interface PixelateRequest {
   board_h: number
   palette_id: string
   max_colors: number
-  dither: boolean
 }
 
 export interface PatternResponse {

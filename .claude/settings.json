@@ -24,7 +24,14 @@
       "WebFetch(domain:www.pixel-beads.com)",
       "Bash(wsl bash -lc 'cd /mnt/c/Users/Monica/Desktop/拼豆图像生成/backend && conda run -n pindou python -c \" *)",
       "Bash(git init *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git branch *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(git diff *)",
+      "Bash(git stash *)",
+      "Bash(git checkout *)"
     ]
   }
 }

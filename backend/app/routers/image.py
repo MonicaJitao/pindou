@@ -80,7 +80,6 @@ def pixelate_image(image_id: str, req: PixelateRequest):
         board_h=req.board_h,
         palette=palette,
         max_colors=req.max_colors,
-        dither=req.dither,
     )
 
     # 生成预览图（将 pixel_grid 渲染为小图存入 temp）

@@ -73,7 +73,7 @@ POST /api/images/upload
   Response: { image_id: str, width: int, height: int, preview_url: str }
 
 POST /api/images/{image_id}/pixelate
-  Body: { board_w: int, board_h: int, palette_id: str, max_colors: int, dither: bool }
+  Body: { board_w: int, board_h: int, palette_id: str, max_colors: int }
   Response: {
     pattern_id: str,
     source_image_id: str,
@@ -165,7 +165,7 @@ POST /api/patterns/{pattern_id}/export/pdf  # 增强阶段
   - `load_palette(palette_id)` → 加载色号数据
   - `rgb_to_lab(r,g,b)` → 转换到 CIE LAB 色彩空间（感知均匀，比 RGB 距离更准确）
   - `find_nearest_color(pixel_lab, palette_lab)` → 最近邻颜色匹配
-  - `quantize_image(img, board_w, board_h, palette, max_colors, dither)` → 主量化函数：resize → LAB 映射 → 可选 Floyd-Steinberg 抖动
+  - `quantize_image(img, board_w, board_h, palette, max_colors)` → 主量化函数：resize → LAB 映射 → 最近邻颜色匹配
   - `get_color_stats(pixel_grid)` → 统计各色号用量
 - `routers/palette.py`：实现 `GET /api/palettes` 和 `GET /api/palettes/{id}/colors`
 
@@ -202,7 +202,7 @@ POST /api/patterns/{pattern_id}/export/pdf  # 增强阶段
 - `api/image.ts`：封装上传、像素化 API
 - `hooks/useImageProcess.ts`：TanStack Query mutation，管理上传→像素化流程状态
 - `components/Controls/BoardSizeControl.tsx`：豆板尺寸输入（预设：29×29, 48×48, 58×58, 自定义）
-- `components/Controls/PixelateOptions.tsx`：颜色数量滑块、抖动开关
+- `components/Controls/PixelateOptions.tsx`：颜色数量滑块
 
 ---
 
@@ -300,7 +300,6 @@ POST /api/patterns/{pattern_id}/export/pdf  # 增强阶段
 | 决策点 | 选择 | 原因 |
 |--------|------|------|
 | 颜色距离计算 | CIE LAB 色彩空间 | 感知均匀，比 RGB 欧氏距离更符合人眼感受 |
-| 抖动算法 | Floyd-Steinberg | 减少色阶断层，让像素图更自然，可选关闭 |
 | 图片存储 | 本地 `temp/images` + UUID | 简单，无需数据库，24h 自动清理 |
 | 图案结果存储 | 本地 `temp/patterns/{pattern_id}.json` | 导出需要稳定复现像素网格、调色板、尺寸和颜色统计 |
 | Canvas 渲染 | Konva.js | 支持图层分离（像素层/网格层），内置缩放/拖拽 |

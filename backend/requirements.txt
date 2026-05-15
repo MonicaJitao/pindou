@@ -1,0 +1,12 @@
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+pillow==11.0.0
+numpy==2.1.3
+python-dotenv==1.0.1
+
+# Agent 4: AI 服务依赖（MVP 后安装，不影响主流程）
+# pip install rembg>=2.0.50        # 抠图（自动安装 onnxruntime CPU 版）
+# pip install openai>=1.0.0        # Qwen DashScope 兼容模式
+# GPU 加速（可选，需要 CUDA 环境）：
+# pip install onnxruntime-gpu      # 安装后替换 onnxruntime，需先卸载 CPU 版

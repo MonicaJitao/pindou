@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:zh.wikipedia.org)",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:www.pixel-beads.net)",
+      "WebFetch(domain:www.sakura-picture.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:pypi.org)",
+      "WebFetch(domain:bailian.console.aliyun.com)",
+      "WebFetch(domain:help.aliyun.com)",
+      "WebFetch(domain:www.datacamp.com)",
+      "WebFetch(domain:www.pypi.org)",
+      "WebFetch(domain:www.alibabacloud.com)",
+      "WebFetch(domain:www.explainx.ai)",
+      "Bash(wslpath \"C:\\\\Users\\\\Monica\\\\Downloads\\\\ID眉毛.jpg\")",
+      "Bash(npx tsc *)",
+      "Bash(./node_modules/.bin/tsc --noEmit)",
+      "Bash(node node_modules/typescript/bin/tsc --noEmit)",
+      "Bash(node node_modules/vite/bin/vite.js build)",
+      "Bash(timeout 8 node node_modules/vite/bin/vite.js --host)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('app/services/pixelate_service.py', encoding='utf-8'\\).read\\(\\)\\); print\\('OK'\\)\")",
+      "WebFetch(domain:perlerbeads.net)",
+      "WebFetch(domain:www.pixel-beads.com)",
+      "Bash(wsl bash -lc 'cd /mnt/c/Users/Monica/Desktop/拼豆图像生成/backend && conda run -n pindou python -c \" *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
